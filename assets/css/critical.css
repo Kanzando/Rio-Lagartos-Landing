@@ -1,0 +1,80 @@
+/*!
+ * Río Lagartos Tours — Critical CSS (above the fold)
+ * Inline en <head> para evitar FOUC y mejorar LCP.
+ */
+.rle-root{
+  --rle-ink:#0b1f17;
+  --rle-ink-soft:#1f3a2b;
+  --rle-muted:#6b7280;
+  --rle-paper:#ffffff;
+  --rle-paper-2:#f8fafc;
+  --rle-surface-soft:rgba(11,31,23,.04);
+  --rle-primary:#15803d;
+  --rle-primary-dark:#14532d;
+  --rle-accent:#f59e0b;
+  --rle-accent-cool:#0ea5e9;
+  --rle-border:rgba(11,31,23,.1);
+  --rle-gold:#caa55d;
+  --rle-radius:1.25rem;
+  --rle-radius-sm:.875rem;
+  --rle-radius-lg:1.75rem;
+  --rle-shadow:0 30px 60px -20px rgba(11,31,23,.22);
+  --rle-shadow-sm:0 12px 24px -8px rgba(11,31,23,.15);
+  --rle-font:'Inter',system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;
+  --rle-display:'Space Grotesk','Inter',system-ui,sans-serif;
+  --rle-serif:'Lora',Georgia,'Times New Roman',serif;
+  font-family:var(--rle-font);
+  color:var(--rle-ink);
+  background:var(--rle-paper);
+  line-height:1.55;
+  -webkit-font-smoothing:antialiased;
+  -moz-osx-font-smoothing:grayscale;
+  text-rendering:optimizeLegibility;
+  overflow-x:clip;
+  max-width:100%;
+  width:100%;
+  position:relative;
+  contain:layout style;
+}
+.rle-root *,.rle-root *::before,.rle-root *::after{box-sizing:border-box}
+.rle-root img{max-width:100%;height:auto;display:block}
+.rle-root a{text-decoration:none;color:inherit}
+.rle-container{width:min(1280px,calc(100% - 40px));margin-inline:auto;position:relative}
+
+/* HERO 100svh max */
+.rle-hero{position:relative;height:100svh;max-height:100svh;min-height:560px;width:100%;overflow:clip;isolation:isolate;color:#fff;background:#0b1f17}
+.rle-hero__media{position:absolute;inset:0;z-index:0;overflow:clip}
+.rle-hero__pic{position:absolute;inset:0;display:block}
+.rle-hero__pic img{width:100%;height:100%;object-fit:cover;object-position:center 35%;opacity:.92}
+.rle-hero__veil{position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,rgba(8,22,16,.55) 0%,rgba(8,22,16,.15) 25%,rgba(8,22,16,.15) 55%,rgba(8,22,16,.80) 100%)}
+.rle-hero__inner{position:relative !important;z-index:2 !important;height:100% !important;width:min(1180px,calc(100% - 32px)) !important;margin-inline:auto !important;text-align:center !important;display:flex !important;flex-direction:column !important;align-items:center !important;justify-content:center !important;gap:clamp(20px,3vh,32px) !important;padding:clamp(92px,12vh,120px) 0 clamp(60px,8vh,80px) !important}
+.rle-hero__top,.rle-hero__center{position:relative !important;width:100% !important;display:flex !important;flex-direction:column !important;align-items:center !important;flex:0 0 auto !important}
+.rle-hero__center{gap:clamp(14px,2.2vh,22px) !important}
+.rle-hero__bottom{position:absolute !important;bottom:clamp(20px,3vh,32px) !important;left:0 !important;right:0 !important;width:100% !important;display:flex !important;justify-content:center !important}
+.rle-hero__eyebrow{display:inline-flex;align-items:center;gap:10px;font:600 11px/1 var(--rle-font);letter-spacing:.28em;color:#fff;text-transform:uppercase;padding:8px 14px;border:1px solid rgba(255,255,255,.22);border-radius:999px;backdrop-filter:blur(10px);background:rgba(255,255,255,.12)}
+.rle-hero__dot{width:6px;height:6px;border-radius:50%;background:var(--rle-accent);box-shadow:0 0 12px var(--rle-accent)}
+.rle-hero__title{font-family:var(--rle-display) !important;font-weight:600 !important;font-size:clamp(32px,5.8vw,76px) !important;line-height:1 !important;letter-spacing:-.025em !important;margin:0 !important;padding:0 !important;color:#fff !important;text-wrap:balance;display:flex !important;flex-direction:column !important;align-items:center;gap:4px !important}
+.rle-hero__line{display:block !important;line-height:1 !important;margin:0 !important;padding:0 !important}
+.rle-hero__line--italic{font-style:italic;color:#fde68a;text-shadow:0 4px 24px rgba(0,0,0,.35)}
+.rle-hero__sub{color:rgba(255,255,255,.92);font-size:clamp(14px,1.3vw,17px);line-height:1.55;margin:0;max-width:540px;text-shadow:0 2px 12px rgba(0,0,0,.35)}
+.rle-hero__ctas{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+.rle-btn{display:inline-flex;align-items:center;gap:10px;padding:13px 26px;border-radius:999px;font:700 14px/1 var(--rle-font);letter-spacing:.02em;border:0;cursor:pointer;text-decoration:none;transition:transform .3s cubic-bezier(.2,.7,.2,1),box-shadow .3s,background .3s,color .3s}
+.rle-btn--primary{background:var(--rle-primary);color:#fff;box-shadow:0 14px 30px -8px rgba(21,128,61,.5)}
+.rle-btn--primary:hover{background:var(--rle-primary-dark);transform:translateY(-2px);box-shadow:0 20px 40px -10px rgba(21,128,61,.6)}
+.rle-btn--ghost{background:rgba(255,255,255,.10);color:#fff;border:1px solid rgba(255,255,255,.28);backdrop-filter:blur(10px)}
+.rle-btn--ghost:hover{background:rgba(255,255,255,.20);transform:translateY(-2px)}
+.rle-btn--accent{background:var(--rle-accent);color:#0b1f17;box-shadow:0 14px 30px -8px rgba(245,158,11,.6)}
+.rle-hero__badges{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;justify-content:center;gap:6px 22px}
+.rle-hero__badges li{display:inline-flex;align-items:center;gap:7px;font:600 11px/1 var(--rle-font);letter-spacing:.14em;color:rgba(255,255,255,.82);text-transform:uppercase;white-space:nowrap}
+.rle-hero__badges svg{opacity:.8}
+
+@media (max-width:640px){
+  .rle-hero{min-height:520px}
+  .rle-hero__title{font-size:clamp(30px,9vw,52px)}
+  .rle-hero__sub{font-size:14px}
+  .rle-hero__ctas{flex-direction:column;gap:8px;width:100%}
+  .rle-hero__ctas .rle-btn{width:100%;justify-content:center}
+  .rle-hero__badges{gap:6px 14px}
+  .rle-hero__badges li{font-size:10px;letter-spacing:.1em}
+}
+@media (prefers-reduced-motion:reduce){.rle-hero *{animation:none!important;transition:none!important}}
