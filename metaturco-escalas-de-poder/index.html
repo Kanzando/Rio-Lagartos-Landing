@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#070912" />
+  <title>EMCE · Escala de Civilizaciones — Metaturco</title>
+  <meta name="description" content="Simulador interactivo de la Escala Multidimensional de Civilizaciones y Especies (EMCE) del universo Metaturco. Clasifica civilizaciones de ciencia ficción y fantasía con IA asistida." />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <canvas id="starfield" aria-hidden="true"></canvas>
+  <div class="aurora" aria-hidden="true"></div>
+
+  <header class="top">
+    <div class="brand">
+      <div class="logo" aria-hidden="true"></div>
+      <div class="titles">
+        <h1>EMCE · Escala Multidimensional</h1>
+        <p>Civilizaciones y Especies · Metaturco · Canon C2</p>
+      </div>
+    </div>
+    <div class="spacer"></div>
+    <button class="icon-btn small" id="openConfig">⚙ <span class="hide-xs">IA</span></button>
+  </header>
+
+  <div class="wrap">
+    <!-- HERO -->
+    <section class="hero">
+      <span class="eyebrow">Herramienta canónica · 8 ejes independientes</span>
+      <h2>¿A qué escala está tu civilización?</h2>
+      <p class="lead">Clasifica especies, imperios, IAs, dioses técnicos y entidades paracausales en 8 dimensiones de poder. Distingue lo plausible de lo mágico, lo científico de lo ontológico, y descubre a qué género <em>-punk</em> pertenece tu universo.</p>
+      <div class="cta-row">
+        <button class="btn primary" id="ctaQuiz">▶ Empezar entrevista guiada</button>
+        <button class="btn ghost" id="ctaManual">Ajuste manual</button>
+      </div>
+    </section>
+
+    <!-- MODE TABS -->
+    <div class="tabs" role="tablist">
+      <button data-mode="quiz" class="active">🎯 Entrevista</button>
+      <button data-mode="manual">🎚 Manual</button>
+      <button data-mode="ai">🤖 IA asistida</button>
+    </div>
+
+    <div class="grid">
+      <!-- LEFT: input -->
+      <div>
+        <!-- QUIZ -->
+        <div class="card quiz active" id="quizCard">
+          <div class="q-progress"><span id="qBar"></span></div>
+          <div class="q-card" id="qContainer"><!-- inyectado --></div>
+        </div>
+
+        <!-- MANUAL -->
+        <div class="card manual hidden" id="manualCard">
+          <h3>🎚 Ajuste manual de ejes</h3>
+          <p class="sub">Mueve cada eje de 0 a 5. El perfil y la clasificación se actualizan en vivo.</p>
+          <div id="axesContainer"><!-- inyectado --></div>
+        </div>
+
+        <!-- AI -->
+        <div class="card manual hidden ai-box" id="aiCard">
+          <h3>🤖 Clasificación con IA</h3>
+          <p class="sub">Describe la civilización o especie. La IA estimará los 8 ejes EMCE. Configura el proveedor en ⚙ arriba.</p>
+          <textarea id="aiInput" placeholder="Ej.: Una mente-colmena de insectos que terraforma planetas con nanobots, viaja por hiperespacio y predice el futuro mediante un oráculo cuántico..."></textarea>
+          <div class="ai-suggest" id="aiChips"></div>
+          <div class="cta-row" style="justify-content:flex-start;margin-top:12px;">
+            <button class="btn primary" id="aiRun">✨ Clasificar con IA</button>
+            <button class="icon-btn" id="openConfig2">⚙ Configurar</button>
+          </div>
+          <div class="ai-status" id="aiStatus"></div>
+          <div class="ai-meta" id="aiMeta" style="display:none;"></div>
+        </div>
+
+        <!-- PRESETS -->
+        <div class="card" style="margin-top:18px;">
+          <h3>📚 Ejemplos C2</h3>
+          <p class="sub">Carga un perfil canónico preliminar para verlo en la escala.</p>
+          <div class="preset-row" id="presetRow"></div>
+        </div>
+      </div>
+
+      <!-- RIGHT: output -->
+      <div>
+        <div class="card">
+          <h3>🛰 Perfil multidimensional</h3>
+          <p class="sub">Radar de los 8 ejes. No se promedian: cada uno es una amenaza distinta.</p>
+          <div class="chart-box"><canvas id="radar" width="380" height="380"></canvas></div>
+          <div class="notation" id="notation">EMCE: K0/B0/N0/X0/D0/T0/P0/A0</div>
+          <div class="dominant" id="dominant"></div>
+        </div>
+
+        <div class="card" style="margin-top:18px;">
+          <h3>🔭 Clasificación del universo</h3>
+          <div class="metric">
+            <div class="m-top">
+              <span class="m-label">Plausibilidad científica</span>
+              <span class="m-value"><span class="pill" id="plausPill">—</span></span>
+            </div>
+            <div class="bar plaus"><span id="plausBar"></span></div>
+          </div>
+          <div class="metric">
+            <div class="m-top">
+              <span class="m-label">Espectro Ciencia ↔ Magia</span>
+              <span class="m-value" id="magicVal">—</span>
+            </div>
+            <div class="bar magic"><span id="magicBar"></span></div>
+          </div>
+          <div class="readout" id="readout"></div>
+        </div>
+
+        <div class="card" style="margin-top:18px;">
+          <h3>🎸 Afinidad de género «-punk»</h3>
+          <p class="sub">A qué subgénero estético se acerca más el perfil.</p>
+          <div class="punk-list" id="punkList"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- REFERENCE -->
+    <section class="ref">
+      <h3 style="font-size:16px;margin:30px 0 12px;">📖 Referencia de los 8 ejes</h3>
+      <div id="refContainer"></div>
+    </section>
+
+    <footer class="foot">
+      <p>Escala Multidimensional de Civilizaciones y Especies (EMCE) · Proyecto <strong>Metaturco</strong> · Canon C2 · 2026</p>
+      <p>Inspirada en las escalas de Kardashev, Sagan y Barrow + tropos de ciencia ficción (dimensiones, viaje temporal, psi).</p>
+      <p style="margin-top:6px;color:#5a6488;">Las claves de IA se guardan solo en tu navegador. Herramienta de worldbuilding, no medida de valor moral.</p>
+    </footer>
+  </div>
+
+  <!-- CONFIG MODAL -->
+  <div class="modal-bg" id="configModal">
+    <div class="modal">
+      <h3>⚙ Configuración técnica de IA</h3>
+      <p class="sub">Conecta un modelo para clasificar a partir de descripciones libres.</p>
+      <div class="warn-note">⚠ La clave se guarda en <strong>localStorage</strong> de este navegador. Úsala solo en un dispositivo de confianza. Algunos navegadores bloquean llamadas directas por CORS.</div>
+
+      <div class="field">
+        <label for="cfgProvider">Proveedor</label>
+        <select id="cfgProvider"></select>
+      </div>
+      <div class="field">
+        <label for="cfgModel">Modelo</label>
+        <select id="cfgModel"></select>
+        <input id="cfgModelText" placeholder="nombre-del-modelo" style="display:none;margin-top:8px;" />
+      </div>
+      <div class="field">
+        <label for="cfgKey">Clave de API</label>
+        <input id="cfgKey" type="password" placeholder="sk-... / clave del proveedor" autocomplete="off" />
+        <div class="hint">No se envía a ningún servidor salvo el del proveedor elegido.</div>
+      </div>
+      <div class="field" id="baseUrlField">
+        <label for="cfgBaseUrl">URL base del endpoint (opcional / proxy)</label>
+        <input id="cfgBaseUrl" placeholder="https://...  (déjalo vacío para el predeterminado)" autocomplete="off" />
+        <div class="hint">Útil para proxys que resuelven CORS o gateways compatibles con OpenAI.</div>
+      </div>
+      <div class="field">
+        <label for="cfgTemp">Temperatura <span style="color:var(--txt-faint)">(creatividad)</span></label>
+        <div class="range-field">
+          <input id="cfgTemp" type="range" min="0" max="1" step="0.05" />
+          <output id="cfgTempOut">0.40</output>
+        </div>
+      </div>
+      <div class="field">
+        <label for="cfgMaxTokens">Máx. tokens de respuesta</label>
+        <input id="cfgMaxTokens" type="number" min="256" max="4096" step="64" />
+      </div>
+      <div class="modal-actions">
+        <button class="btn ghost" id="cfgCancel">Cerrar</button>
+        <button class="btn primary" id="cfgSave">Guardar</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script src="data.js"></script>
+  <script src="classify.js"></script>
+  <script src="ai.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

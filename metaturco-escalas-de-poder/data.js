@@ -1,0 +1,268 @@
+/* ============================================================================
+   Metaturco — Escala Multidimensional de Civilizaciones y Especies (EMCE)
+   Datos canónicos C2. Estructura: 8 ejes independientes K/B/N/X/D/T/P/A
+   ========================================================================== */
+
+/* Cada eje tiene color, icono, pregunta central, y 6 niveles (0..5). */
+const EMCE_AXES = [
+  {
+    key: "K",
+    name: "Kardashev energético",
+    color: "#ffb347",
+    glow: "rgba(255,179,71,.55)",
+    icon: "⚡",
+    question: "¿Cuánta energía puede captar, almacenar o usar?",
+    measures: "Potencia física, macroinfraestructura, astroingeniería.",
+    notConfuse: "Inteligencia, moralidad o poder paracausal.",
+    levels: [
+      ["Subplanetario", "Usa energía local, regional o industrial; no gobierna el balance energético de su planeta."],
+      ["Planetario", "Controla energía y sistemas a escala planetaria: clima, redes globales, geotermia, orbital bajo."],
+      ["Estelar", "Usa o captura la energía de una estrella o sistema estelar; enjambres Dyson, motores estelares."],
+      ["Galáctico", "Usa recursos energéticos de múltiples sistemas hasta escala galáctica."],
+      ["Intergaláctico", "Opera con energía de cúmulos, grandes estructuras cósmicas o regiones universales."],
+      ["Metacósmico", "Energía o infraestructura a escala multiversal, extracanónica. Solo entidades excepcionales."],
+    ],
+  },
+  {
+    key: "B",
+    name: "Barrow biológico-material",
+    color: "#7CFFB2",
+    glow: "rgba(124,255,178,.5)",
+    icon: "🧬",
+    question: "¿Qué tan pequeño o fundamental puede manipular?",
+    measures: "Genes, células, moléculas, átomos, partículas, campos y espacio-tiempo local.",
+    notConfuse: "Escala territorial o cantidad de energía.",
+    levels: [
+      ["Macrotécnico", "Herramientas y estructuras visibles; poco control de materia viva o fina."],
+      ["Químico-material", "Control de materiales, fármacos, metalurgia avanzada, química funcional."],
+      ["Genético-celular", "Manipulación de genes, células, tejidos, reproducción, simbiosis y patógenos."],
+      ["Molecular-nanológico", "Control molecular, nanomáquinas, ensamblaje fino, biología sintética robusta."],
+      ["Atómico-subatómico", "Control de núcleos, partículas, radiación, campos y materia exótica local."],
+      ["Espaciotemporal fundamental", "Manipula constantes, métricas locales, espacio-tiempo o leyes físicas operativas."],
+    ],
+  },
+  {
+    key: "N",
+    name: "Noosfera informacional",
+    color: "#5BC8FF",
+    glow: "rgba(91,200,255,.5)",
+    icon: "🧠",
+    question: "¿Qué tan distribuida y persistente es su mente/memoria?",
+    measures: "Información, redes, memoria colectiva, IA, mente-colmena, continuidad noosférica.",
+    notConfuse: "Simple alfabetización o tecnología de comunicación.",
+    levels: [
+      ["Memoria local", "Tradición biológica, instinto, aprendizaje individual o memoria oral simple."],
+      ["Archivo civilizatorio", "Escritura, archivos, mito, cómputo inicial, continuidad histórica externa al individuo."],
+      ["Red planetaria", "Redes computacionales, IA limitada, bases de datos globales, comunicación instantánea."],
+      ["Mente distribuida", "Noosfera operativa, mente-colmena parcial, memoria compartida entre cuerpos o castas."],
+      ["Continuidad transferible", "Conciencias copiables, descargables o persistentes; identidad que sobrevive a cuerpos."],
+      ["Noosfera autónoma", "Campo mental/informacional con agencia propia; la información actúa como ecosistema o ley."],
+    ],
+  },
+  {
+    key: "X",
+    name: "Xenoecología autopoiética",
+    color: "#9D7CFF",
+    glow: "rgba(157,124,255,.5)",
+    icon: "🌍",
+    question: "¿Qué tan profundamente transforma ecosistemas y hábitats?",
+    measures: "Terraformación, xenoformación, biosferas artificiales, ecologías parasitarias.",
+    notConfuse: "Colonización territorial simple.",
+    levels: [
+      ["Adaptación ambiental", "La especie se adapta al entorno, pero casi no lo rediseña."],
+      ["Domesticación ecológica", "Agricultura, urbanismo, domesticación, control parcial de nichos y especies."],
+      ["Ingeniería biosférica local", "Modifica ecosistemas, especies y ciclos de vida en regiones o hábitats complejos."],
+      ["Xenoformación planetaria", "Reescribe atmósferas, suelos, mares, ciudades, biosferas o naves-mundo completas."],
+      ["Ecología estelar", "Ecosistemas conectados entre mundos, estaciones, lunas, estrellas o rutas interestelares."],
+      ["Metabiosfera", "La ecología funciona como entidad, arma, memoria o infraestructura cósmica/paracausal."],
+    ],
+  },
+  {
+    key: "D",
+    name: "Dominio dimensional",
+    color: "#FF6FD8",
+    glow: "rgba(255,111,216,.5)",
+    icon: "🌀",
+    question: "¿Puede percibir, atravesar o construir capas dimensionales?",
+    measures: "Hiperespacio, bolsillos dimensionales, branas, universos paralelos.",
+    notConfuse: "Viaje espacial convencional.",
+    levels: [
+      ["Tridimensional práctico", "No usa capas dimensionales fuera del espacio-tiempo común."],
+      ["Sensado extradimensional", "Detecta o teoriza dimensiones extra, branas, sombras o realidades paralelas."],
+      ["Bolsillos y fase", "Usa espacios de bolsillo, fase, capas paralelas menores o almacenamiento extradimensional."],
+      ["Tránsito dimensional", "Viaja o comunica de forma estable por hiperespacio, branas o corredores dimensionales."],
+      ["Ingeniería dimensional", "Construye prisiones, ciudades, armas, rutas o ecosistemas con arquitectura dimensional."],
+      ["Soberanía multiversal", "Manipula múltiples realidades como territorio; no depende de una sola continuidad."],
+    ],
+  },
+  {
+    key: "T",
+    name: "Dominio temporal",
+    color: "#56E0C8",
+    glow: "rgba(86,224,200,.5)",
+    icon: "⏳",
+    question: "¿Puede leer, navegar o alterar la continuidad temporal?",
+    measures: "Predicción, cronología, bucles, retrocausalidad, líneas ramificadas.",
+    notConfuse: "Historia, memoria o archivos.",
+    levels: [
+      ["Tiempo lineal", "Vive y opera dentro de la causalidad temporal común."],
+      ["Predicción histórica", "Modelos predictivos, ciclos, profecía calculada, memoria temporal extensa."],
+      ["Observación temporal", "Lectura de ecos temporales, comunicación limitada con pasado/futuro, cronoforensia."],
+      ["Bucles locales", "Bucles, saltos, timeslips, memoria entre iteraciones, manipulación temporal local."],
+      ["Edición de líneas", "Altera ramas temporales, causa retroactiva limitada o continuidad alternativa controlada."],
+      ["Soberanía cronológica", "Gobierna cronologías como territorio; impone, poda o fusiona historias posibles."],
+    ],
+  },
+  {
+    key: "P",
+    name: "Paracausalidad",
+    color: "#FF5470",
+    glow: "rgba(255,84,112,.55)",
+    icon: "✶",
+    question: "¿Puede producir efectos que exceden la causalidad física local?",
+    measures: "Psi, milagro técnico, magia dura, acausalidad, probabilidad, ley ontológica propia.",
+    notConfuse: "Tecnología avanzada ordinaria.",
+    levels: [
+      ["Causal ordinario", "Opera dentro de la física local sin excepciones sostenidas."],
+      ["Anomalía esporádica", "Fenómenos psi, milagrosos o paranormales raros, inestables o individuales."],
+      ["Psi reproducible", "Capacidades mentales, espirituales o anómalas entrenables y repetibles a escala local."],
+      ["Tecnología paracausal", "Artefactos, ritos, órganos o sistemas con efectos no explicables por causalidad local."],
+      ["Ingeniería causal", "Manipula probabilidad, destino, causa-efecto, leyes locales o condiciones de posibilidad."],
+      ["Ley ontológica propia", "Porta axiomas propios; la realidad se adapta a su marco en vez de solo resistirlo."],
+    ],
+  },
+  {
+    key: "A",
+    name: "Agencia y nomos",
+    color: "#F4D35E",
+    glow: "rgba(244,211,94,.5)",
+    icon: "⚖️",
+    question: "¿Cómo organiza voluntad, norma y responsabilidad?",
+    measures: "Autonomía, heteronomía, derecho, protocolos, mente colectiva, ética de especie.",
+    notConfuse: "«Ser buena» o «ser mala»; mide estructura de agencia.",
+    levels: [
+      ["Agencia instintiva", "Conducta reactiva, individual o de colonia simple; poca normatividad abstracta."],
+      ["Jerarquía orgánica", "Manadas, castas, linajes, rituales simples, mando local u obediencia biológica."],
+      ["Nomos civil", "Ley, costumbre, instituciones, contratos, burocracia, ciudad, Estado o protocolos."],
+      ["Nomos plural", "Coordinación multi-especie, diplomacia, ética comparada, tratados entre formas de vida."],
+      ["Agencia noosférica", "La voluntad se distribuye entre red, enjambre, mente-colmena, IA social o ecosistema."],
+      ["Axioma normativo", "Impone marco ético/nómico a otras realidades; su ley funciona como condición ontológica."],
+    ],
+  },
+];
+
+/* Mapa rápido por clave */
+const AXIS_BY_KEY = Object.fromEntries(EMCE_AXES.map(a => [a.key, a]));
+
+/* ---- Preguntas guiadas del cuestionario (modo "entrevista") ---------------
+   Cada pregunta empuja uno o más ejes hacia un valor sugerido (peso). */
+const QUESTIONNAIRE = [
+  {
+    q: "¿Cuál es el mayor logro energético de la civilización?",
+    axis: "K",
+    options: [
+      ["Industria, ciudades, energía regional", 0],
+      ["Domina el clima y la red de todo su planeta", 1],
+      ["Aprovecha una estrella entera (Dyson, motor estelar)", 2],
+      ["Recursos de muchos sistemas / escala galáctica", 3],
+      ["Energía de cúmulos o regiones del universo", 4],
+      ["Infraestructura a escala multiversal", 5],
+    ],
+  },
+  {
+    q: "¿Qué es lo más fino que pueden manipular con control?",
+    axis: "B",
+    options: [
+      ["Máquinas y estructuras visibles", 0],
+      ["Materiales, química, fármacos", 1],
+      ["Genes, células, tejidos vivos", 2],
+      ["Moléculas y nanomáquinas", 3],
+      ["Átomos, partículas, materia exótica", 4],
+      ["El propio espacio-tiempo o las constantes físicas", 5],
+    ],
+  },
+  {
+    q: "¿Cómo es su mente y memoria colectiva?",
+    axis: "N",
+    options: [
+      ["Memoria individual, oral o instintiva", 0],
+      ["Escritura, archivos, cómputo inicial", 1],
+      ["Redes globales, IA limitada, datos planetarios", 2],
+      ["Mente-colmena parcial o memoria compartida", 3],
+      ["Conciencias copiables / descargables", 4],
+      ["Noosfera autónoma con agencia propia", 5],
+    ],
+  },
+  {
+    q: "¿Hasta qué punto transforman su entorno y ecosistemas?",
+    axis: "X",
+    options: [
+      ["Se adaptan, casi no rediseñan", 0],
+      ["Agricultura, urbanismo, domesticación", 1],
+      ["Reingeniería de ecosistemas regionales", 2],
+      ["Terraforman planetas o naves-mundo enteras", 3],
+      ["Ecologías conectadas entre mundos y estrellas", 4],
+      ["La ecología misma es entidad/arma cósmica", 5],
+    ],
+  },
+  {
+    q: "¿Qué relación tienen con otras dimensiones o realidades?",
+    axis: "D",
+    options: [
+      ["Solo el espacio-tiempo común", 0],
+      ["Detectan o teorizan dimensiones extra", 1],
+      ["Usan bolsillos dimensionales o fase", 2],
+      ["Viajan estable por hiperespacio / paralelos", 3],
+      ["Construyen arquitectura dimensional", 4],
+      ["Gobiernan múltiples realidades a la vez", 5],
+    ],
+  },
+  {
+    q: "¿Qué control tienen sobre el tiempo?",
+    axis: "T",
+    options: [
+      ["Tiempo lineal ordinario", 0],
+      ["Predicción y profecía calculada", 1],
+      ["Leen ecos del pasado/futuro", 2],
+      ["Bucles o saltos temporales locales", 3],
+      ["Editan ramas de la línea temporal", 4],
+      ["Gobiernan cronologías enteras", 5],
+    ],
+  },
+  {
+    q: "¿Producen efectos que la física no puede explicar?",
+    axis: "P",
+    options: [
+      ["No, todo es causal y físico", 0],
+      ["Anomalías raras e inestables", 1],
+      ["Psi/magia entrenable y repetible", 2],
+      ["Artefactos o ritos paracausales", 3],
+      ["Manipulan probabilidad, destino, causa-efecto", 4],
+      ["Portan sus propios axiomas; la realidad se adapta", 5],
+    ],
+  },
+  {
+    q: "¿Cómo organizan voluntad, ley y responsabilidad?",
+    axis: "A",
+    options: [
+      ["Instinto, conducta reactiva", 0],
+      ["Castas, manadas, jerarquía orgánica", 1],
+      ["Leyes, instituciones, Estado, protocolos", 2],
+      ["Diplomacia y tratados multi-especie", 3],
+      ["Voluntad distribuida en red/enjambre/IA", 4],
+      ["Imponen su nomos como condición ontológica", 5],
+    ],
+  },
+];
+
+/* ---- Ejemplos preliminares C2 (presets) ---------------------------------- */
+const PRESETS = [
+  { name: "Humanidad terrestre ordinaria", v: { K: 1, B: 2, N: 2, X: 1, D: 0, T: 0, P: 0, A: 2 }, note: "K≈0.7. Civilización técnico-industrial con redes globales; bajo dominio dimensional/paracausal." },
+  { name: "Nibirianos / Anunnaki antiguos", v: { K: 2, B: 4, N: 3, X: 3, D: 1, T: 1, P: 1, A: 3 }, note: "Bioingenieros de alto nivel; su fuerza es microdominio y ecología, no el combate directo." },
+  { name: "Holobites / Pleroma", v: { K: 2, B: 5, N: 5, X: 5, D: 2, T: 2, P: 4, A: 5 }, note: "La energía bruta importa menos que biología, noosfera, xenoecología y paracausalidad parasitaria." },
+  { name: "Comandante D.E.A.S. encarnado", v: { K: 3, B: 5, N: 4, X: 4, D: 2, T: 2, P: 3, A: 4 }, note: "Patrón de mando biológico-noosférico, no una civilización completa." },
+  { name: "Imperio de space opera clásico", v: { K: 3, B: 3, N: 2, X: 3, D: 3, T: 1, P: 1, A: 2 }, note: "Galáctico en energía y dimensión, sin tocar las leyes de la realidad." },
+  { name: "Megaestructura de IA (singularidad)", v: { K: 2, B: 4, N: 5, X: 2, D: 1, T: 2, P: 0, A: 4 }, note: "Noosfera autónoma y nanotecnología; toda su fuerza es información y materia fina." },
+  { name: "Reino de alta fantasía", v: { K: 0, B: 1, N: 1, X: 1, D: 2, T: 1, P: 5, A: 2 }, note: "Magia como ley ontológica; tecnología material baja. Caso netamente mágico." },
+  { name: "Mundo cyberpunk", v: { K: 1, B: 3, N: 3, X: 1, D: 0, T: 0, P: 0, A: 2 }, note: "Alta noosfera y nano/bio, energía planetaria, cero paracausalidad o dimensiones." },
+];
